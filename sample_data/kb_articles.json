@@ -1,0 +1,37 @@
+[
+  {
+    "id": "kb-001",
+    "title": "Login failures after SSO token expiry",
+    "content": "Customers may see repeated login failures if their SSO session token expires mid-session while the client caches a stale token. Symptoms include HTTP 401 loops in the auth service logs and users being redirected back to the login page immediately after authenticating. Resolution: clear the client-side token cache, verify the identity provider's token TTL configuration, and confirm clock skew between the app server and the IdP is under 5 minutes.",
+    "product_area": "authentication",
+    "url": "https://kb.example.com/articles/kb-001"
+  },
+  {
+    "id": "kb-002",
+    "title": "Slow dashboard load times under high tenant concurrency",
+    "content": "When many users from the same tenant query the dashboard simultaneously, database connection pool exhaustion can cause p95 latency to spike above 8 seconds. Look for connection pool wait time metrics and pool saturation warnings in the API gateway logs. Mitigation: increase pool size for the affected tenant tier, and check for missing indexes on the tenant_id column of the events table.",
+    "product_area": "performance",
+    "url": "https://kb.example.com/articles/kb-002"
+  },
+  {
+    "id": "kb-003",
+    "title": "File upload failures for attachments over 25MB",
+    "content": "Uploads larger than 25MB fail silently on some browsers due to a client-side chunking bug introduced in the v3.2 release. The API returns a 413 Payload Too Large that is not surfaced in the UI. Workaround: instruct the customer to compress the file or split it, and confirm the reverse proxy's max body size setting matches the app's configured limit.",
+    "product_area": "file-management",
+    "url": "https://kb.example.com/articles/kb-003"
+  },
+  {
+    "id": "kb-004",
+    "title": "Webhook delivery delays during downstream provider outages",
+    "content": "Outbound webhooks queue and retry with exponential backoff when a customer's receiving endpoint is unreachable. During a downstream provider outage, this can look like data not syncing even though the source system is healthy. Check the webhook delivery dashboard for retry counts and dead-letter queue depth before assuming a data integrity issue.",
+    "product_area": "integrations",
+    "url": "https://kb.example.com/articles/kb-004"
+  },
+  {
+    "id": "kb-005",
+    "title": "Billing discrepancies after mid-cycle plan upgrades",
+    "content": "Customers who upgrade plans mid-billing-cycle sometimes see a temporary discrepancy in their invoice preview due to proration jobs running on a delayed nightly schedule rather than in real time. This is expected behavior and resolves within 24 hours; confirm by checking the proration job's last successful run timestamp for the account.",
+    "product_area": "billing",
+    "url": "https://kb.example.com/articles/kb-005"
+  }
+]

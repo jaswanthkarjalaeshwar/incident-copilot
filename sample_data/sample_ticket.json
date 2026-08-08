@@ -1,0 +1,8 @@
+{
+  "ticket_id": "TCK-10432",
+  "customer_name": "Northwind Traders",
+  "subject": "Users stuck in login loop since this morning",
+  "description": "Multiple users on our team are getting redirected back to the login page immediately after entering their credentials. Started around 9am ET today. It was working fine yesterday. This is blocking our entire support team from accessing the dashboard.",
+  "logs_text": "2026-08-07T13:02:11Z auth-service WARN token_validation_failed reason=expired_token user_pool=northwind\n2026-08-07T13:02:11Z auth-service INFO redirect_to_login session_id=a91f\n2026-08-07T13:02:14Z auth-service WARN token_validation_failed reason=expired_token user_pool=northwind\n2026-08-07T13:02:14Z auth-service INFO redirect_to_login session_id=b02e",
+  "screenshot_blob_url": null
+}
