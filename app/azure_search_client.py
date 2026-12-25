@@ -23,7 +23,8 @@ from app.models import KBArticle, KBMatch
 
 settings = get_settings()
 
-EMBEDDING_DIMENSIONS = 1536  # text-embedding-3-small; use 3072 if switching to -large
+# Must match the embedding deployment: 1536 for text-embedding-3-small, 3072 for text-embedding-3-large.
+EMBEDDING_DIMENSIONS = 1536
 
 
 def _credential() -> AzureKeyCredential:
@@ -101,7 +102,7 @@ def search_kb(query_text: str, top_k: int | None = None) -> list[KBMatch]:
     results = get_search_client().search(
         search_text=query_text,
         vector_queries=[vector_query],
-        select=["id", "title", "url"],
+        select=["id", "title", "content", "url"],
         top=top_k,
     )
 
@@ -111,6 +112,7 @@ def search_kb(query_text: str, top_k: int | None = None) -> list[KBMatch]:
             KBMatch(
                 id=r["id"],
                 title=r["title"],
+                content=r.get("content") or "",
                 url=r.get("url"),
                 score=r.get("@search.score", 0.0),
             )

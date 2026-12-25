@@ -39,6 +39,8 @@ class KBArticle(BaseModel):
 class KBMatch(BaseModel):
     id: str
     title: str
+    # Article text for the prompt. Left out of API responses to keep them small.
+    content: str = Field(default="", exclude=True)
     score: float
     url: Optional[str] = None
 

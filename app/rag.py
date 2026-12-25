@@ -5,6 +5,8 @@ retrieves candidate articles, and formats them for the triage prompt.
 from app.azure_search_client import search_kb
 from app.models import KBMatch, TicketInput
 
+MAX_ARTICLE_CHARS = 2000
+
 
 def build_kb_query(ticket: TicketInput) -> str:
     parts = [ticket.subject, ticket.description]
@@ -21,6 +23,7 @@ def retrieve_kb_context(ticket: TicketInput) -> tuple[list[KBMatch], str]:
         return [], "No related knowledge base articles were found."
 
     formatted = "\n\n".join(
-        f"[{m.id}] {m.title} (relevance score: {m.score:.3f})" for m in matches
+        f"[{m.id}] {m.title} (relevance score: {m.score:.3f})\n{m.content[:MAX_ARTICLE_CHARS]}".rstrip()
+        for m in matches
     )
     return matches, formatted
